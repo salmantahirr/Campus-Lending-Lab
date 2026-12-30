@@ -1,0 +1,11 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>KIT DESK</title>
+<style>*{box-sizing:border-box}body{font:17px/1.45 system-ui;margin:0;background:#edf3f4;color:#153447}main{margin:32px auto;max-width:450px;padding:18px}article{background:white;padding:22px;border-radius:21px;box-shadow:0 7px 24px #1232}strong{color:#067066;letter-spacing:2px}h1{font-size:31px;line-height:1.1}button,select,input{width:100%;font:inherit;border-radius:10px;border:1px solid #648490;padding:12px;color:inherit;margin:7px 0 16px;background:white}button{cursor:pointer;background:#075c59;color:white;border:none;font-weight:600}button:focus-visible{outline:4px solid #ba570a}small{display:block;margin:15px 0}output{font-size:46px;font-weight:700;display:block;margin:20px 0}p{color:#34596a}aside{padding:15px;background:#e2f6ed;border-radius:12px;margin:8px 0 18px}</style>
+<main><strong>KIT DESK</strong><small>Campus lending / Media studio</small><article id=panel></article><small>Practice version · Device only</small></main>
+<script>const panel=document.querySelector('article')
+function show(s){panel.innerHTML=s;panel.querySelector('h1').tabIndex=-1;panel.querySelector('h1').focus()}
+let chosen
+function list(){show('<h1>Borrow for a day</h1><p>Select a kit for tomorrow. No deposit in this demo.</p><aside>01 · Tripod · Available</aside><button onclick="pick(0)">Choose tripod</button><aside>02 · Microphone · On loan</aside><button onclick="pick(1)">See alternatives</button>')}
+function pick(k){chosen=k
+ show(k?'<h1>On loan</h1><p>Try the tripod or check again tomorrow.</p><button onclick="list()">Back to kits</button>':'<h1>Check pickup</h1><aside>Tripod · Media desk<br>Tomorrow 10:00–11:00</aside><p>Return by 16:00 the same day. Check the clamp before leaving.</p><button onclick="confirmKit()">Reserve kit</button><button onclick="list()">Back to kits</button>')}
+function confirmKit(){show('<h1>Demo reservation</h1><aside>TRI-01 · Tomorrow<br>Media desk · 10:00–11:00</aside><p>No real booking has been made.</p><button onclick="list()">Cancel reservation</button>')}
+list()</script></html>
